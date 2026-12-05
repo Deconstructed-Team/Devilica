@@ -86,10 +86,7 @@ public final class DevilicaOptions implements OptionStorage<DevilicaOptions> {
             Map.entry("minecraft:end_portal", "#3ce0b4"),
             Map.entry("minecraft:end_rod", "#f2deff"),
             Map.entry("minecraft:ender_chest", "#3cffaa"),
-            Map.entry("minecraft:flowing_lava", "#ff8c3c"),
-            Map.entry("minecraft:lava", "#ff8c3c"),
             Map.entry("minecraft:lit_redstone_ore", "#ff3a28"),
-            Map.entry("minecraft:magma", "#ff5a1e"),
             Map.entry("minecraft:portal", "#9a3cff"),
             Map.entry("minecraft:redstone_torch", "#ff2a14"),
             Map.entry("minecraft:sea_lantern", "#a8e4ff")));
@@ -333,6 +330,10 @@ public final class DevilicaOptions implements OptionStorage<DevilicaOptions> {
         if (this.coloredLight.blockColors == null) {
             this.coloredLight.blockColors = new ColoredLightSettings().blockColors;
         }
+        // Lava and magma had a colour until 0.1.14; vanilla's warm light suits them better, so the old defaults go
+        this.coloredLight.blockColors.remove("minecraft:lava", "#ff8c3c");
+        this.coloredLight.blockColors.remove("minecraft:flowing_lava", "#ff8c3c");
+        this.coloredLight.blockColors.remove("minecraft:magma", "#ff5a1e");
         if (this.hud == null) {
             this.hud = new HudSettings();
         }

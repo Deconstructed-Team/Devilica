@@ -51,11 +51,13 @@ vec4 _sample_lightmap(sampler2D lightMap, ivec2 uv) {
 // the field has no account of and keeps its own colour; one level of slack covers the rounding of both sides.
 vec3 _block_light_tint(vec4 field, ivec2 uv) {
     float level = max(float(uv.x) / 16.0, 1.0);
-    vec3 tint = mix(vec3(1.0), field.rgb, clamp((field.a * 15.0 + 1.0) / level, 0.0, 1.0));
+    float known = clamp((field.a * 15.0 + 1.0) / level, 0.0, 1.0);
     vec3 sky = _sample_lightmap(u_LightTex, ivec2(0, uv.y)).rgb;
     vec3 block = _sample_lightmap(u_LightTex, ivec2(uv.x, 0)).rgb;
+    // The colour takes the place of the lightmap's own warm hue: tinting that hue again turned dim light red
+    vec3 colored = max(block.r, max(block.g, block.b)) * field.rgb;
     vec3 plain = min(sky + block, vec3(1.0));
-    vec3 tinted = min(sky + block * tint, vec3(1.0));
+    vec3 tinted = min(sky + mix(block, colored, known), vec3(1.0));
     return tinted / max(plain, vec3(0.001));
 }
 #endif
