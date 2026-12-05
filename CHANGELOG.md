@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.13 - 2026-12-05
+
+### Bug Fix
+
+- Coloured light keeps its hue as it fades, no red-pink rim round lava *[commit by [@romanfedyniak](https://github.com/romanfedyniak) in [475872d](https://github.com/Deconstructed-Team/Devilica/commit/475872d8fd3a8e05f75184ed23d961909b94c88b)]*
+
+**Full Changelog**: https://github.com/Deconstructed-Team/Devilica/compare/0.1.12...0.1.13
+
 ## 0.1.12 - 2026-11-26
 
 ### Bug Fix
