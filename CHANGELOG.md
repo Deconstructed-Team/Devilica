@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.14 - 2026-12-05
+
+### Bug Fix
+
+- Lava keeps vanilla's warm light, coloured light takes the hue's place *[commit by [@romanfedyniak](https://github.com/romanfedyniak) in [231ebf4](https://github.com/Deconstructed-Team/Devilica/commit/231ebf47d2df2c62fd24aab1f6d5d8bea06944cd)]*
+
+**Full Changelog**: https://github.com/Deconstructed-Team/Devilica/compare/0.1.13...0.1.14
+
 ## 0.1.13 - 2026-12-05
 
 ### Bug Fix
