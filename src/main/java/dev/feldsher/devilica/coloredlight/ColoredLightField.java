@@ -23,8 +23,8 @@ import java.util.Arrays;
 
 /**
  * The colour of the block light around one section being built, worked out on its builder thread from the 3x3x3
- * sections the build holds. Each source sends red, green and blue apart, the way vanilla light spreads (one level a
- * block, more through what blocks light), so a colour reaches as far as the source's own light. Only the hue is kept:
+ * sections the build holds. Each source's colour spreads the way vanilla light does (one level a block, more through
+ * what blocks light), its channels dimming together, so a colour reaches as far as the source's own light. Only the hue is kept:
  * how bright a block is stays vanilla's. With no coloured source near, nothing is worked out and the section is plain.
  */
 public final class ColoredLightField {
@@ -310,15 +310,17 @@ public final class ColoredLightField {
             return;
         }
         final int cost = Math.max(1, opacity) * LEVEL;
-        final int r = Math.max(0, (value >> 16 & 0xFF) - cost);
-        final int g = Math.max(0, (value >> 8 & 0xFF) - cost);
-        final int b = Math.max(0, (value & 0xFF) - cost);
-        final int max = Math.max(r, Math.max(g, b));
+        final int r0 = value >> 16 & 0xFF;
+        final int g0 = value >> 8 & 0xFF;
+        final int b0 = value & 0xFF;
+        final int old = Math.max(r0, Math.max(g0, b0));
+        final int max = old - cost;
         // A cell whose light runs out before the box is of no use
         if (max <= LEVEL * distanceToBox(x, y, z)) {
             return;
         }
-        this.raise(cell, r, g, b);
+        // All channels dim together: taking the same amount off each left only lava's red a few blocks out
+        this.raise(cell, r0 * max / old, g0 * max / old, b0 * max / old);
     }
 
     private static int distanceToBox(int x, int y, int z) {
